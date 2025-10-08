@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tentang Saya</title>
+  <!-- pastikan nama file css tidak ada spasi -->
+  <link rel="stylesheet" href="css porto folio.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="indeks.html">Home</a>
+    <a href="about tentang.html">About</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+
+  <div class="about-container">
+    <h1>Tentang Saya</h1>
+
+    <!-- pastikan file gambar berada di folder img/ dan namanya tanpa spasi -->
+    <img src="foto saya.jpeg" alt="Foto Profil" class="foto" id="fotoProfil">
+
+    <br>
+    <button id="sembunyiBtn" type="button">Sembunyikan Foto</button>
+    <button id="tampilBtn" type="button">Tampilkan Foto</button>
+
+    <div class="deskripsi">
+      <h2>Tentang Saya</h2>
+      <p>Halo nama saya adalah Zaki Maulana. Saya adalah mahasiswa D4 Manajemen Informatika fakultas Vokasi UNESA angkatan 2024 yang diterima melalui jalur SNBT</p>
+    </div>
+  </div>
+
+  <!-- Script diletakkan di akhir supaya DOM sudah ada -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const foto = document.getElementById('fotoProfil');
+      const sembunyiBtn = document.getElementById('sembunyiBtn');
+      const tampilBtn = document.getElementById('tampilBtn');
+
+      if (!foto) {
+        console.warn('Element #fotoProfil tidak ditemukan — cek id atau path gambar.');
+        return;
+      }
+
+      // aman: cek sebelum addEventListener
+      if (sembunyiBtn) {
+        sembunyiBtn.addEventListener('click', function () {
+          foto.style.display = 'none';
+        });
+      }
+
+      if (tampilBtn) {
+        tampilBtn.addEventListener('click', function () {
+          // jika ingin animasi/mengembalikan ke inline sebelumnya, bisa simpan nilai awal
+          foto.style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
